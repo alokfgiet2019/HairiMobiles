@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HairiMobilesApp.Views.Repair.TrackOptionsPage"
+    Title="Track"
+    BackgroundColor="#F1F3F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Header Banner -->
+
+            <Border
+                BackgroundColor="#2874F0"
+                StrokeThickness="0"
+                Padding="20"
+                StrokeShape="RoundRectangle 16">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Track Your Service"
+                        FontSize="25"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Stay updated on your orders and repair services."
+                        FontSize="14"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Fast and easy tracking"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#FFE500"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tracking Options -->
+
+            <Label
+                Text="What Would You Like to Track?"
+                FontSize="19"
+                FontAttributes="Bold"
+                TextColor="#212121"
+                Margin="2,5,2,0"/>
+
+            <!-- Track Repair Card -->
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E9F0"
+                StrokeThickness="1"
+                Padding="16"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="12">
+
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="#EAF2FF"
+                            WidthRequest="58"
+                            HeightRequest="58"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12">
+
+                            <Label
+                                Text="🔧"
+                                FontSize="30"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="5">
+
+                            <Label
+                                Text="Track Repair"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#212121"/>
+
+                            <Label
+                                Text="Check your mobile repair booking status."
+                                FontSize="13"
+                                TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Button
+                        Text="Track Repair"
+                        BackgroundColor="#2874F0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnTrackRepairClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Track Order Card -->
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E9F0"
+                StrokeThickness="1"
+                Padding="16"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="12">
+
+                        <Border
+                            Grid.Column="0"
+                            BackgroundColor="#FFF8CC"
+                            WidthRequest="58"
+                            HeightRequest="58"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12">
+
+                            <Label
+                                Text="📦"
+                                FontSize="30"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="5">
+
+                            <Label
+                                Text="Track Order"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#212121"/>
+
+                            <Label
+                                Text="Check the status of your mobile or accessory order."
+                                FontSize="13"
+                                TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Button
+                        Text="Track Order"
+                        BackgroundColor="#FFE500"
+                        TextColor="#10265C"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnTrackOrderClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Help Section -->
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E9F0"
+                StrokeThickness="1"
+                Padding="16"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Need Help?"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#212121"/>
+
+                    <Label
+                        Text="If you have any questions about your order or repair booking, please contact Hairi Mobile Repairing Center."
+                        FontSize="13"
+                        TextColor="#666666"/>
+
+                    <Label
+                        Text="📍 Bagiya Chauraha, Diyara Road"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#2874F0"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HairiMobilesApp.Views.Profile.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="My Profile"
+    BackgroundColor="#F1F3F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Profile Header -->
+            <Border
+                BackgroundColor="#2874F0"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="My Profile"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+
+                        <Border
+                            WidthRequest="65"
+                            HeightRequest="65"
+                            BackgroundColor="#FFE500"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 35">
+
+                            <Label
+                                Text="👤"
+                                FontSize="34"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            Spacing="4">
+
+                            <Label
+                                x:Name="CustomerNameLabel"
+                                Text="Welcome to Hairi Mobiles"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="White"/>
+
+                            <Label
+                                x:Name="CustomerPhoneLabel"
+                                Text="Login to manage your account"
+                                FontSize="13"
+                                TextColor="White"/>
+
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button
+                        x:Name="LoginButton"
+                        Text="Login / Create Account"
+                        BackgroundColor="#FFE500"
+                        TextColor="#222222"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnLoginClicked"/>
+
+                    <Button
+                        x:Name="LogoutButton"
+                        Text="Logout"
+                        IsVisible="False"
+                        BackgroundColor="White"
+                        TextColor="#2874F0"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="44"
+                        Clicked="OnLogoutClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Account Options -->
+            <Label
+                Text="My Account"
+                FontSize="19"
+                FontAttributes="Bold"
+                TextColor="#222222"/>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 14"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- Personal Profile -->
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="👤" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Personal Profile"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPersonalProfileClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#EEEEEE"/>
+
+                    <!-- My Orders -->
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="📦" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="My Orders"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMyOrdersClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#EEEEEE"/>
+
+                    <!-- Repair Bookings -->
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="🔧" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="My Repair Bookings"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRepairBookingsClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#EEEEEE"/>
+
+                    <!-- Saved Addresses -->
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="📍" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Saved Addresses"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAddressesClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Support -->
+            <Label
+                Text="Help &amp; Support"
+                FontSize="19"
+                FontAttributes="Bold"
+                TextColor="#222222"/>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 14"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="0">
+
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="📞" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Contact Support"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSupportClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#EEEEEE"/>
+
+                    <Grid ColumnDefinitions="40,*,Auto" Padding="4,12">
+                        <Label Text="ℹ️" FontSize="23" VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="About Hairi Mobiles"
+                               FontSize="16"
+                               TextColor="#222222"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="28"
+                               TextColor="#2874F0"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAboutClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Shop Details -->
+            <Border
+                BackgroundColor="#FFF8CC"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 14"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="Hairi Mobile Repairing Center"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#222222"/>
+
+                    <Label
+                        Text="Bagiya Chauraha, Diyara Road"
+                        FontSize="14"
+                        TextColor="#555555"/>
+
+                    <Label
+                        Text="Mobile Sales • Accessories • Repair Services"
+                        FontSize="13"
+                        TextColor="#555555"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Version 1.0"
+                FontSize="12"
+                TextColor="#888888"
+                HorizontalOptions="Center"
+                Margin="0,5,0,15"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

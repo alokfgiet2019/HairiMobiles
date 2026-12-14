@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HairiMobilesApp.ViewModels"
+    x:Class="HairiMobilesApp.Views.Repair.RepairBookingPage"
+    Title="Repair"
+    BackgroundColor="#F1F3F6">
+
+    <ContentPage.BindingContext>
+        <vm:RepairBookingViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="14">
+
+            <!-- Header Banner -->
+
+            <Border
+                BackgroundColor="#2874F0"
+                StrokeThickness="0"
+                Padding="18"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="9">
+
+                    <Label
+                        Text="🔧 Mobile Repair Service"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Professional mobile repair services at Hairi Mobiles."
+                        FontSize="13"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="Book your repair in a few simple steps!"
+                        FontSize="13"
+                        TextColor="#FFE500"
+                        FontAttributes="Bold"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Booking Form -->
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E9F0"
+                StrokeThickness="1"
+                Padding="16"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Book Your Mobile Repair"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#212121"/>
+
+                    <Label
+                        Text="Customer Details"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#2874F0"/>
+
+                    <!-- Customer Name -->
+
+                    <Label
+                        Text="Customer Name"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#444444"/>
+
+                    <Entry
+                        Placeholder="Enter your full name"
+                        Text="{Binding CustomerName}"
+                        BackgroundColor="#F1F3F6"
+                        TextColor="#212121"
+                        PlaceholderColor="#888888"
+                        HeightRequest="48"/>
+
+                    <!-- Phone Number -->
+
+                    <Label
+                        Text="Mobile Number"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#444444"/>
+
+                    <Entry
+                        Placeholder="Enter your 10-digit mobile number"
+                        Keyboard="Telephone"
+                        MaxLength="10"
+                        Text="{Binding PhoneNumber}"
+                        BackgroundColor="#F1F3F6"
+                        TextColor="#212121"
+                        PlaceholderColor="#888888"
+                        HeightRequest="48"/>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#E5E9F0"
+                        Margin="0,5"/>
+
+                    <!-- Mobile Details -->
+
+                    <Label
+                        Text="Mobile Details"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#2874F0"/>
+
+                    <Label
+                        Text="Mobile Brand"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#444444"/>
+
+                    <Entry
+                        Placeholder="Example: Samsung, Redmi, Vivo"
+                        Text="{Binding MobileBrand}"
+                        BackgroundColor="#F1F3F6"
+                        TextColor="#212121"
+                        PlaceholderColor="#888888"
+                        HeightRequest="48"/>
+
+                    <Label
+                        Text="Mobile Model"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#444444"/>
+
+                    <Entry
+                        Placeholder="Enter your mobile model"
+                        Text="{Binding MobileModel}"
+                        BackgroundColor="#F1F3F6"
+                        TextColor="#212121"
+                        PlaceholderColor="#888888"
+                        HeightRequest="48"/>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#E5E9F0"
+                        Margin="0,5"/>
+
+                    <!-- Repair Problem -->
+
+                    <Label
+                        Text="Repair Information"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#2874F0"/>
+
+                    <Label
+                        Text="Describe the Problem"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#444444"/>
+
+                    <Editor
+                        Placeholder="Describe your mobile issue. Example: Broken screen, charging issue, battery problem..."
+                        HeightRequest="120"
+                        AutoSize="Disabled"
+                        Text="{Binding Problem}"
+                        BackgroundColor="#F1F3F6"
+                        TextColor="#212121"
+                        PlaceholderColor="#888888"/>
+
+                    <!-- Submit Button -->
+
+                    <Button
+                        Text="Submit Repair Booking"
+                        BackgroundColor="#2874F0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="10"
+                        HeightRequest="52"
+                        Command="{Binding SubmitCommand}"/>
+
+                    <Label
+                        Text="Our team will contact you regarding your repair booking."
+                        FontSize="11"
+                        TextColor="#777777"
+                        HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Service Benefits -->
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#E5E9F0"
+                StrokeThickness="1"
+                Padding="15"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Why Choose Hairi Mobiles?"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#212121"/>
+
+                    <Label
+                        Text="✓  Professional Mobile Repair Services"
+                        FontSize="13"
+                        TextColor="#444444"/>
+
+                    <Label
+                        Text="✓  Experienced Repair Support"
+                        FontSize="13"
+                        TextColor="#444444"/>
+
+                    <Label
+                        Text="✓  Repair Booking Tracking"
+                        FontSize="13"
+                        TextColor="#444444"/>
+
+                    <Label
+                        Text="✓  Customer Assistance"
+                        FontSize="13"
+                        TextColor="#444444"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Shop Address -->
+
+            <Border
+                BackgroundColor="#FFE500"
+                StrokeThickness="0"
+                Padding="14"
+                StrokeShape="RoundRectangle 12">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        Text="📍 Hairi Mobile Repairing Center"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#10265C"/>
+
+                    <Label
+                        Text="Bagiya Chauraha, Diyara Road"
+                        FontSize="13"
+                        TextColor="#10265C"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

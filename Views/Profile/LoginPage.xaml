@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HairiMobilesApp.Views.Profile.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Login"
+    BackgroundColor="#F1F3F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <VerticalStackLayout
+                Spacing="8"
+                Margin="0,25,0,10">
+
+                <Label
+                    Text="Welcome to Hairi Mobiles"
+                    FontSize="25"
+                    FontAttributes="Bold"
+                    TextColor="#222222"
+                    HorizontalTextAlignment="Center"/>
+
+                <Label
+                    Text="Login or create your account using your mobile number."
+                    FontSize="14"
+                    TextColor="#666666"
+                    HorizontalTextAlignment="Center"/>
+
+            </VerticalStackLayout>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="Mobile Number"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#222222"/>
+
+                    <Entry
+                        x:Name="PhoneEntry"
+                        Placeholder="Enter 10-digit mobile number"
+                        Keyboard="Numeric"
+                        MaxLength="10"
+                        FontSize="16"
+                        TextColor="#222222"
+                        PlaceholderColor="#999999"/>
+
+                    <Button
+                        x:Name="SendOtpButton"
+                        Text="Send OTP"
+                        BackgroundColor="#2874F0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Clicked="OnSendOtpClicked"/>
+
+                    <VerticalStackLayout
+                        x:Name="OtpSection"
+                        IsVisible="False"
+                        Spacing="14">
+
+                        <BoxView
+                            HeightRequest="1"
+                            Color="#EEEEEE"/>
+
+                        <Label
+                            Text="Verify Your Mobile Number"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#222222"/>
+
+                        <Label
+                            x:Name="OtpInfoLabel"
+                            Text="Enter the OTP sent to your mobile number."
+                            FontSize="13"
+                            TextColor="#666666"/>
+
+                        <Label
+                            Text="Your Name"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#222222"/>
+
+                        <Entry
+                            x:Name="NameEntry"
+                            Placeholder="Enter your full name"
+                            MaxLength="50"
+                            FontSize="16"
+                            TextColor="#222222"
+                            PlaceholderColor="#999999"/>
+
+                        <Label
+                            Text="One-Time Password"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#222222"/>
+
+                        <Entry
+                            x:Name="OtpEntry"
+                            Placeholder="Enter 6-digit OTP"
+                            Keyboard="Numeric"
+                            MaxLength="6"
+                            FontSize="16"
+                            TextColor="#222222"
+                            PlaceholderColor="#999999"/>
+
+                        <Button
+                            Text="Verify &amp; Continue"
+                            BackgroundColor="#FFE500"
+                            TextColor="#222222"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="48"
+                            Clicked="OnVerifyOtpClicked"/>
+
+                        <Button
+                            Text="Change Mobile Number"
+                            BackgroundColor="Transparent"
+                            TextColor="#2874F0"
+                            FontAttributes="Bold"
+                            Clicked="OnChangeNumberClicked"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="By continuing, you agree to use Hairi Mobiles services."
+                FontSize="12"
+                TextColor="#888888"
+                HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

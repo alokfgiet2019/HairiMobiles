@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HairiMobilesApp.ViewModels"
+    x:Class="HairiMobilesApp.Views.Cart.CartPage"
+    Title="Cart"
+    BackgroundColor="#F1F3F6">
+
+    <ContentPage.BindingContext>
+        <vm:CartViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="15">
+
+                <VerticalStackLayout Spacing="5">
+                    <Label
+                        Text="My Shopping Cart"
+                        FontSize="25"
+                        FontAttributes="Bold"
+                        TextColor="#212121"/>
+
+                    <Label
+                        Text="Review your items before checkout."
+                        FontSize="13"
+                        TextColor="#777777"/>
+                </VerticalStackLayout>
+
+                <CollectionView
+                    ItemsSource="{Binding Items}"
+                    SelectionMode="None"
+                    EmptyView="Your cart is empty. Start shopping to add products.">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                Stroke="#E5E9F0"
+                                StrokeThickness="1"
+                                Padding="12"
+                                Margin="0,0,0,12"
+                                StrokeShape="RoundRectangle 14">
+
+                                <Grid
+                                    ColumnDefinitions="90,*,Auto"
+                                    RowDefinitions="Auto,Auto,Auto,Auto"
+                                    ColumnSpacing="10"
+                                    RowSpacing="9">
+
+                                    <!-- Product Image -->
+                                    <Border
+                                        Grid.Column="0"
+                                        Grid.Row="0"
+                                        Grid.RowSpan="4"
+                                        BackgroundColor="#F1F6FF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        HeightRequest="105"
+                                        WidthRequest="85"
+                                        VerticalOptions="Center">
+
+                                        <Image
+                                            Source="{Binding Image}"
+                                            Aspect="AspectFit"
+                                            Margin="5"/>
+                                    </Border>
+
+                                    <!-- Product Name -->
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding Name}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextColor="#212121"/>
+
+                                    <!-- Product Price -->
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Text="{Binding Price, StringFormat='Price: ₹{0:N0}'}"
+                                        FontSize="13"
+                                        TextColor="#777777"/>
+
+                                    <!-- Quantity Controls -->
+                                    <HorizontalStackLayout
+                                        Grid.Row="2"
+                                        Grid.Column="1"
+                                        Spacing="8"
+                                        VerticalOptions="Center">
+
+                                        <Button
+                                            Text="−"
+                                            WidthRequest="35"
+                                            HeightRequest="35"
+                                            Padding="0"
+                                            FontSize="20"
+                                            BackgroundColor="#EAF2FF"
+                                            TextColor="#2874F0"
+                                            CornerRadius="8"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DecreaseCommand}"
+                                            CommandParameter="{Binding ProductId}"/>
+
+                                        <Label
+                                            Text="{Binding Quantity}"
+                                            FontSize="16"
+                                            FontAttributes="Bold"
+                                            TextColor="#212121"
+                                            VerticalOptions="Center"
+                                            MinimumWidthRequest="20"
+                                            HorizontalTextAlignment="Center"/>
+
+                                        <Button
+                                            Text="+"
+                                            WidthRequest="35"
+                                            HeightRequest="35"
+                                            Padding="0"
+                                            FontSize="20"
+                                            BackgroundColor="#EAF2FF"
+                                            TextColor="#2874F0"
+                                            CornerRadius="8"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IncreaseCommand}"
+                                            CommandParameter="{Binding ProductId}"/>
+
+                                    </HorizontalStackLayout>
+
+                                    <!-- Item Total -->
+                                    <Label
+                                        Grid.Row="3"
+                                        Grid.Column="1"
+                                        Text="{Binding TotalPrice, StringFormat='Item Total: ₹{0:N0}'}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="#2874F0"
+                                        VerticalOptions="Center"/>
+
+                                    <!-- Remove Button -->
+                                    <Button
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Grid.RowSpan="4"
+                                        Text="Remove"
+                                        BackgroundColor="#D93636"
+                                        TextColor="White"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        CornerRadius="8"
+                                        Padding="8,5"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveCommand}"
+                                        CommandParameter="{Binding ProductId}"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Checkout Summary -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#E5E9F0"
+            StrokeThickness="1"
+            Padding="16"
+            StrokeShape="RoundRectangle 16,16,0,0">
+
+            <VerticalStackLayout Spacing="11">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label
+                        Grid.Column="0"
+                        Text="Grand Total"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#212121"
+                        VerticalOptions="Center"/>
+
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding TotalAmount, StringFormat='₹{0:N0}'}"
+                        FontSize="23"
+                        FontAttributes="Bold"
+                        TextColor="#2874F0"
+                        VerticalOptions="Center"/>
+
+                </Grid>
+
+                <Label
+                    Text="Delivery charges, if any, will be confirmed at checkout."
+                    FontSize="11"
+                    TextColor="#888888"/>
+
+                <Button
+                    Text="Proceed to Checkout"
+                    Command="{Binding CheckoutCommand}"
+                    BackgroundColor="#2874F0"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    CornerRadius="10"
+                    HeightRequest="52"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

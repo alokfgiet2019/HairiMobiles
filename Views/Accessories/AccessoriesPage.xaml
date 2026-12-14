@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HairiMobilesApp.ViewModels"
+    x:Class="HairiMobilesApp.Views.Accessories.AccessoriesPage"
+    Title="Accessories"
+    BackgroundColor="#F1F3F6">
+
+    <ContentPage.BindingContext>
+        <vm:AccessoriesViewModel />
+    </ContentPage.BindingContext>
+
+    <CollectionView
+        ItemsSource="{Binding Accessories}"
+        SelectionMode="None">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="15,18,15,8" Spacing="5">
+
+                <Label
+                    Text="Mobile Accessories"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#212121"/>
+
+                <Label
+                    Text="Explore chargers, cables, earbuds and more"
+                    FontSize="13"
+                    TextColor="#777777"/>
+
+                <Border
+                    BackgroundColor="#FFE500"
+                    StrokeThickness="0"
+                    Padding="12"
+                    Margin="0,8,0,5"
+                    StrokeShape="RoundRectangle 10">
+
+                    <Label
+                        Text="🎧 Upgrade your mobile experience with Hairi Mobiles!"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#10265C"/>
+                </Border>
+
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="14"
+                    Margin="12,6"
+                    StrokeShape="RoundRectangle 14">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnAccessoryTapped"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="9">
+
+                        <!-- Accessory Product Image -->
+                        <Border
+                            BackgroundColor="#F1F6FF"
+                            StrokeThickness="0"
+                            HeightRequest="165"
+                            StrokeShape="RoundRectangle 10">
+
+                            <Image
+                                Source="{Binding Image}"
+                                Aspect="AspectFit"
+                                Margin="10"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Fill"/>
+                        </Border>
+
+                        <Label
+                            Text="{Binding Category}"
+                            FontSize="12"
+                            TextColor="#2874F0"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Text="{Binding Name}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Label
+                            Text="{Binding Description}"
+                            FontSize="13"
+                            TextColor="#666666"/>
+
+                        <Label
+                            Text="{Binding Price, StringFormat='₹{0:N0}'}"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Border
+                            BackgroundColor="#E8F5E9"
+                            StrokeThickness="0"
+                            Padding="8,5"
+                            HorizontalOptions="Start"
+                            StrokeShape="RoundRectangle 6">
+
+                            <Label
+                                Text="{Binding Stock, StringFormat='Available Stock: {0}'}"
+                                FontSize="11"
+                                TextColor="#198754"
+                                FontAttributes="Bold"/>
+                        </Border>
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="8">
+
+                            <Button
+                                Grid.Column="0"
+                                Text="Add to Cart"
+                                BackgroundColor="#FFE500"
+                                TextColor="#10265C"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                CornerRadius="9"
+                                HeightRequest="45"
+                                Padding="5,0"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddToCartCommand}"
+                                CommandParameter="{Binding .}"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Buy Now"
+                                BackgroundColor="#2874F0"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                CornerRadius="9"
+                                HeightRequest="45"
+                                Padding="5,0"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.BuyNowCommand}"
+                                CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                        <Label
+                            Text="Tap to view full details  →"
+                            FontSize="11"
+                            TextColor="#2874F0"
+                            HorizontalOptions="End"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

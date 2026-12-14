@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HairiMobilesApp.Views.Profile.SavedAddressesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Saved Addresses"
+    BackgroundColor="#F1F3F6">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="20,18,20,12"
+            Spacing="5">
+
+            <Label
+                Text="My Addresses"
+                FontSize="23"
+                FontAttributes="Bold"
+                TextColor="#222222"/>
+
+            <Label
+                Text="Manage your delivery addresses."
+                FontSize="14"
+                TextColor="#777777"/>
+
+            <Button
+                Text="+ Add New Address"
+                BackgroundColor="#2874F0"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="48"
+                Margin="0,10,0,5"
+                Clicked="OnAddAddressClicked"/>
+
+        </VerticalStackLayout>
+
+        <!-- Address List -->
+        <CollectionView
+            x:Name="AddressesCollectionView"
+            Grid.Row="1"
+            SelectionMode="None"
+            Margin="16,5,16,16">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    Spacing="10"
+                    Padding="25"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="📍"
+                        FontSize="45"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="No Saved Addresses"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#333333"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Add an address to make your checkout easier."
+                        FontSize="13"
+                        TextColor="#777777"
+                        HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="15"
+                        Margin="0,0,0,12">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <!-- Address Type and Default -->
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                                    Text="{Binding AddressType}"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="#222222"
+                                    VerticalOptions="Center"/>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="DEFAULT"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#2874F0"
+                                    BackgroundColor="#E8F0FE"
+                                    Padding="8,5"
+                                    IsVisible="{Binding IsDefault}"
+                                    VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <!-- Customer Details -->
+                            <Label
+                                Text="{Binding FullName}"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#333333"/>
+
+                            <Label
+                                Text="{Binding MobileNumber}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <!-- Address -->
+                            <Label
+                                Text="{Binding HouseNumber}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding StreetAddress}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding VillageOrLocality}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding PostOffice}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding District}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding State}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+
+                            <Label
+                                Text="{Binding PinCode}"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="#333333"/>
+
+                            <BoxView
+                                HeightRequest="1"
+                                Color="#EEEEEE"/>
+
+                            <!-- Actions -->
+                            <Grid ColumnDefinitions="*,*,*">
+
+                                <Button
+                                    Text="Edit"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#2874F0"
+                                    FontAttributes="Bold"
+                                    Padding="5"
+                                    Clicked="OnEditAddressClicked"
+                                    CommandParameter="{Binding .}"/>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Delete"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#D32F2F"
+                                    FontAttributes="Bold"
+                                    Padding="5"
+                                    Clicked="OnDeleteAddressClicked"
+                                    CommandParameter="{Binding .}"/>
+
+                                <Button
+                                    Grid.Column="2"
+                                    Text="Set Default"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#2874F0"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    Padding="2"
+                                    Clicked="OnSetDefaultClicked"
+                                    CommandParameter="{Binding .}"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

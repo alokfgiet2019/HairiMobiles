@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HairiMobilesApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:home="clr-namespace:HairiMobilesApp.Views.Home"
+    xmlns:products="clr-namespace:HairiMobilesApp.Views.Products"
+    xmlns:accessories="clr-namespace:HairiMobilesApp.Views.Accessories"
+    xmlns:repair="clr-namespace:HairiMobilesApp.Views.Repair"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="True"
+    Shell.BackgroundColor="#2874F0"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="#2874F0"
+    Shell.TabBarUnselectedColor="#777777"
+    Shell.TabBarTitleColor="#2874F0"
+    Title="Hairi Mobiles">
+
+    <Shell.TitleView>
+        <Grid
+            ColumnDefinitions="*,Auto,Auto,Auto"
+            VerticalOptions="Center"
+            ColumnSpacing="8">
+
+            <Label
+                Grid.Column="0"
+                Text="HAIRI MOBILES"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="White"
+                VerticalOptions="Center"/>
+
+            <!-- Cart -->
+            <Border
+                Grid.Column="1"
+                BackgroundColor="White"
+                WidthRequest="40"
+                HeightRequest="40"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20">
+
+                <Button
+                    Text="🛒"
+                    FontSize="20"
+                    BackgroundColor="Transparent"
+                    TextColor="#2874F0"
+                    Padding="0"
+                    Clicked="OnCartClicked"/>
+            </Border>
+
+            <!-- My Orders -->
+            <Border
+                Grid.Column="2"
+                BackgroundColor="White"
+                WidthRequest="40"
+                HeightRequest="40"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20">
+
+                <Button
+                    Text="📦"
+                    FontSize="20"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    Clicked="OnMyOrdersClicked"/>
+            </Border>
+
+            <!-- Profile -->
+            <Border
+                Grid.Column="3"
+                BackgroundColor="#FFE500"
+                WidthRequest="40"
+                HeightRequest="40"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20">
+
+                <Button
+                    Text="👤"
+                    FontSize="22"
+                    BackgroundColor="Transparent"
+                    Padding="0"
+                    TextColor="#2874F0"
+                    Clicked="OnProfileClicked"/>
+            </Border>
+
+        </Grid>
+    </Shell.TitleView>
+
+    <!-- Bottom Navigation -->
+    <TabBar>
+
+        <ShellContent
+            Title="Home"
+            Icon="{FontImageSource Glyph=&#x1F3E0;, Size=22}"
+            Route="home"
+            ContentTemplate="{DataTemplate home:HomePage}" />
+
+        <ShellContent
+            Title="Mobiles"
+            Icon="{FontImageSource Glyph=&#x1F4F1;, Size=22}"
+            Route="products"
+            ContentTemplate="{DataTemplate products:ProductsPage}" />
+
+        <ShellContent
+            Title="Accessories"
+            Icon="{FontImageSource Glyph=&#x1F3A7;, Size=22}"
+            Route="accessories"
+            ContentTemplate="{DataTemplate accessories:AccessoriesPage}" />
+
+        <ShellContent
+            Title="Repair"
+            Icon="{FontImageSource Glyph=&#x1F527;, Size=22}"
+            Route="repair"
+            ContentTemplate="{DataTemplate repair:RepairBookingPage}" />
+
+        <ShellContent
+            Title="Track"
+            Icon="{FontImageSource Glyph=&#x1F4CD;, Size=22}"
+            Route="track"
+            ContentTemplate="{DataTemplate repair:TrackOptionsPage}" />
+
+    </TabBar>
+
+</Shell>

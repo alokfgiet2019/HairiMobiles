@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HairiMobilesApp.Views.Accessories.AccessoryDetailsPage"
+    Title="Accessory Details"
+    BackgroundColor="#F1F3F6">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Padding="14" Spacing="14">
+
+                <!-- Product Information -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="10">
+
+
+                        <CarouselView
+    ItemsSource="{Binding Accessory.Images}"
+    HeightRequest="240"
+    IndicatorView="{x:Reference AccessoryImageIndicator}"
+    HorizontalScrollBarVisibility="Never"
+    Loop="False">
+
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid BackgroundColor="#F1F6FF">
+                                        <Image
+                    Source="{Binding .}"
+                    Aspect="AspectFit"
+                    Margin="12"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+
+                        <IndicatorView
+    x:Name="AccessoryImageIndicator"
+    HorizontalOptions="Center"
+    IndicatorColor="#C7D2E5"
+    SelectedIndicatorColor="#2874F0"
+    IndicatorSize="8"
+    Margin="0,5,0,5"/>
+
+                        <Label
+                            Text="{Binding Accessory.Category}"
+                            FontSize="13"
+                            TextColor="#2874F0"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Text="{Binding Accessory.Name}"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Label
+                            Text="{Binding Accessory.Description}"
+                            FontSize="14"
+                            TextColor="#666666"/>
+
+                        <Label
+                            Text="{Binding Accessory.Price, StringFormat='₹{0:N0}'}"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Border
+                            BackgroundColor="#E8F5E9"
+                            StrokeThickness="0"
+                            Padding="9,6"
+                            HorizontalOptions="Start"
+                            StrokeShape="RoundRectangle 6">
+
+                            <Label
+                                Text="{Binding Accessory.Stock, StringFormat='Available Stock: {0}'}"
+                                FontSize="12"
+                                TextColor="#198754"
+                                FontAttributes="Bold"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Delivery Details -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="📍 Delivery Details"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Label
+                            Text="Enter your PIN code to check delivery information."
+                            FontSize="13"
+                            TextColor="#666666"/>
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="8">
+
+                            <Entry
+                                x:Name="PinCodeEntry"
+                                Grid.Column="0"
+                                Placeholder="Enter 6-digit PIN code"
+                                Keyboard="Numeric"
+                                MaxLength="6"
+                                BackgroundColor="#F1F3F6"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Check"
+                                BackgroundColor="#2874F0"
+                                TextColor="White"
+                                CornerRadius="9"
+                                Clicked="OnCheckDeliveryClicked"/>
+
+                        </Grid>
+
+                        <Label
+                            x:Name="DeliveryMessage"
+                            Text="Enter PIN code to check delivery."
+                            FontSize="12"
+                            TextColor="#2874F0"/>
+
+                        <Label
+                            Text="{Binding Accessory.DeliveryEstimate}"
+                            FontSize="13"
+                            TextColor="#444444"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Seller Details -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Seller Information"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <Label
+                            Text="{Binding Accessory.SellerName}"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#2874F0"/>
+
+                        <Label
+                            Text="Sold by Hairi Mobile Repairing Center"
+                            FontSize="12"
+                            TextColor="#666666"/>
+
+                        <Label
+                            Text="Bagiya Chauraha, Diyara Road"
+                            FontSize="12"
+                            TextColor="#666666"/>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Product Highlights -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Product Highlights"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#212121"/>
+
+                        <VerticalStackLayout
+                            BindableLayout.ItemsSource="{Binding Accessory.Highlights}"
+                            Spacing="8">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Label
+                                        Text="{Binding ., StringFormat='✓  {0}'}"
+                                        FontSize="13"
+                                        TextColor="#444444"/>
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- All Details -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E9F0"
+                    StrokeThickness="1"
+                    Padding="15"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="0">
+
+                        <Label
+                            Text="All Details"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            TextColor="#212121"
+                            Margin="0,0,0,8"/>
+
+                        <!-- Specifications -->
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            Padding="0,14">
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnSpecificationsTapped"/>
+                            </Grid.GestureRecognizers>
+
+                            <Label
+                                Text="Specifications"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                x:Name="SpecificationsArrow"
+                                Grid.Column="1"
+                                Text="⌄"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#2874F0"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"
+                                WidthRequest="32"
+                                HeightRequest="32"
+                                LineBreakMode="NoWrap"/>
+                        </Grid>
+
+                        <VerticalStackLayout
+                            x:Name="SpecificationsContent"
+                            IsVisible="False"
+                            Spacing="10"
+                            Padding="0,5,0,12">
+
+                            <VerticalStackLayout
+                                BindableLayout.ItemsSource="{Binding SpecificationGroups}"
+                                Spacing="12">
+
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+
+                                        <VerticalStackLayout Spacing="6">
+
+                                            <Label
+                                                Text="{Binding Key}"
+                                                FontSize="14"
+                                                FontAttributes="Bold"
+                                                TextColor="#2874F0"/>
+
+                                            <VerticalStackLayout
+                                                BindableLayout.ItemsSource="{Binding Value}"
+                                                Spacing="7">
+
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate>
+
+                                                        <Grid ColumnDefinitions="*,*">
+
+                                                            <Label
+                                                                Text="{Binding Name}"
+                                                                FontSize="12"
+                                                                TextColor="#666666"/>
+
+                                                            <Label
+                                                                Grid.Column="1"
+                                                                Text="{Binding Value}"
+                                                                FontSize="12"
+                                                                TextColor="#212121"
+                                                                HorizontalTextAlignment="End"/>
+
+                                                        </Grid>
+
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+
+                                            </VerticalStackLayout>
+
+                                        </VerticalStackLayout>
+
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#E5E9F0"/>
+
+                        <!-- Description -->
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnDescriptionTapped"/>
+                            </Grid.GestureRecognizers>
+
+                            <Label
+                                Text="Description"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                x:Name="DescriptionArrow"
+                                Grid.Column="1"
+                                Text="⌄"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#2874F0"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"
+                                WidthRequest="32"
+                                HeightRequest="32"/>
+                        </Grid>
+
+                        <VerticalStackLayout
+                            x:Name="DescriptionContent"
+                            IsVisible="False"
+                            Padding="0,0,0,12">
+
+                            <Label
+                                Text="{Binding Accessory.Description}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#E5E9F0"/>
+
+                        <!-- Warranty -->
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnWarrantyTapped"/>
+                            </Grid.GestureRecognizers>
+
+                            <Label
+                                Text="Warranty Information"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                x:Name="WarrantyArrow"
+                                Grid.Column="1"
+                                Text="⌄"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#2874F0"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"
+                                WidthRequest="32"
+                                HeightRequest="32"/>
+                        </Grid>
+
+                        <VerticalStackLayout
+                            x:Name="WarrantyContent"
+                            IsVisible="False"
+                            Padding="0,0,0,12">
+
+                            <Label
+                                Text="{Binding Accessory.Warranty}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#E5E9F0"/>
+
+                        <!-- Manufacturer -->
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnManufacturerTapped"/>
+                            </Grid.GestureRecognizers>
+
+                            <Label
+                                Text="Manufacturer Information"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                x:Name="ManufacturerArrow"
+                                Grid.Column="1"
+                                Text="⌄"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#2874F0"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"
+                                WidthRequest="32"
+                                HeightRequest="32"/>
+                        </Grid>
+
+                        <VerticalStackLayout
+                            x:Name="ManufacturerContent"
+                            IsVisible="False"
+                            Padding="0,0,0,12">
+
+                            <Label
+                                Text="{Binding Accessory.ManufacturerInfo}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#E5E9F0"/>
+
+                        <!-- In The Box -->
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBoxTapped"/>
+                            </Grid.GestureRecognizers>
+
+                            <Label
+                                Text="Other Details - In The Box"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                VerticalOptions="Center"/>
+
+                            <Label
+                                x:Name="BoxArrow"
+                                Grid.Column="1"
+                                Text="⌄"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#2874F0"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"
+                                WidthRequest="32"
+                                HeightRequest="32"/>
+                        </Grid>
+
+                        <VerticalStackLayout
+                            x:Name="BoxContent"
+                            IsVisible="False"
+                            Padding="0,0,0,12">
+
+                            <Label
+                                Text="{Binding Accessory.InTheBox}"
+                                FontSize="13"
+                                TextColor="#555555"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- More Accessories -->
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="More Accessories You May Like"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="#212121"/>
+
+                    <VerticalStackLayout
+                        BindableLayout.ItemsSource="{Binding RelatedAccessories}"
+                        Spacing="10">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border
+                                    BackgroundColor="White"
+                                    Stroke="#E5E9F0"
+                                    StrokeThickness="1"
+                                    Padding="12"
+                                    StrokeShape="RoundRectangle 12">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Tapped="OnRelatedAccessoryTapped"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="75,*,Auto" ColumnSpacing="10">
+
+                                        <Border
+                                            Grid.Column="0"
+                                            BackgroundColor="#F1F6FF"
+                                            StrokeThickness="0"
+                                            HeightRequest="75"
+                                            WidthRequest="75"
+                                            StrokeShape="RoundRectangle 9">
+
+                                            <Image
+                                              Source="{Binding Image}"
+                                              Aspect="AspectFit"
+                                              Margin="5"/>
+                                        </Border>
+
+                                        <VerticalStackLayout
+                                            Grid.Column="1"
+                                            VerticalOptions="Center"
+                                            Spacing="4">
+
+                                            <Label
+                                                Text="{Binding Name}"
+                                                FontSize="14"
+                                                FontAttributes="Bold"
+                                                TextColor="#212121"/>
+
+                                            <Label
+                                                Text="{Binding Category}"
+                                                FontSize="11"
+                                                TextColor="#777777"/>
+
+                                            <Label
+                                                Text="{Binding Price, StringFormat='₹{0:N0}'}"
+                                                FontSize="15"
+                                                FontAttributes="Bold"
+                                                TextColor="#2874F0"/>
+
+                                        </VerticalStackLayout>
+
+                                        <Label
+                                            Grid.Column="2"
+                                            Text="›"
+                                            FontSize="27"
+                                            TextColor="#2874F0"
+                                            VerticalOptions="Center"/>
+
+                                    </Grid>
+                                </Border>
+
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="10" Color="Transparent"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Fixed Bottom Buttons -->
+
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#E5E9F0"
+            StrokeThickness="1"
+            Padding="12">
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Add to Cart"
+                    BackgroundColor="#FFE500"
+                    TextColor="#10265C"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnAddToCartClicked"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="Buy Now"
+                    BackgroundColor="#2874F0"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Clicked="OnBuyNowClicked"/>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

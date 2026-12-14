@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HairiMobilesApp.MainPage"
+    BackgroundColor="#F5F7FB"
+    Title="Hairi Mobiles">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    Text="HAIRI MOBILES"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="#172554" />
+
+                <Label
+                    Text="Mobile Repairing Center"
+                    FontSize="14"
+                    TextColor="#64748B" />
+
+                <Label
+                    Text="Bagiya Chauraha, Diyara Road"
+                    FontSize="12"
+                    TextColor="#64748B" />
+            </VerticalStackLayout>
+
+            <!-- Welcome Banner -->
+            <Border
+                BackgroundColor="#172554"
+                StrokeThickness="0"
+                Padding="20"
+                StrokeShape="RoundRectangle 18">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="Welcome!"
+                        FontSize="25"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+
+                    <Label
+                        Text="Your trusted mobile shop"
+                        FontSize="14"
+                        TextColor="#DBEAFE" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Search Box -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="12"
+                StrokeShape="RoundRectangle 12">
+
+                <Entry
+                    Placeholder="Search mobiles and accessories..."
+                    TextColor="#172554"
+                    PlaceholderColor="#94A3B8" />
+            </Border>
+
+            <Label
+                Text="Explore Our Services"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#172554" />
+
+            <!-- Mobile Phones -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="18"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📱 Mobile Phones" FontSize="19"
+                           FontAttributes="Bold" TextColor="#172554" />
+                    <Label Text="Explore smartphones and new arrivals"
+                           FontSize="13" TextColor="#64748B" />
+                    <Button Text="View Mobiles"
+                            BackgroundColor="#2563EB"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Accessories -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="18"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🎧 Mobile Accessories" FontSize="19"
+                           FontAttributes="Bold" TextColor="#172554" />
+                    <Label Text="Chargers, covers, earphones and more"
+                           FontSize="13" TextColor="#64748B" />
+                    <Button Text="View Accessories"
+                            BackgroundColor="#16A34A"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Repair Booking -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="18"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔧 Repair Booking" FontSize="19"
+                           FontAttributes="Bold" TextColor="#172554" />
+                    <Label Text="Book your mobile repair service"
+                           FontSize="13" TextColor="#64748B" />
+                    <Button Text="Book Repair"
+                            BackgroundColor="#EA580C"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Track Repair -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                Padding="18"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📋 Track Your Repair" FontSize="19"
+                           FontAttributes="Bold" TextColor="#172554" />
+                    <Label Text="Check your mobile repair status"
+                           FontSize="13" TextColor="#64748B" />
+                    <Button Text="Track Repair"
+                            BackgroundColor="#7C3AED"
+                            TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Footer -->
+            <Label
+                Text="Thank you for choosing Hairi Mobiles ❤️"
+                FontSize="13"
+                TextColor="#64748B"
+                HorizontalTextAlignment="Center"
+                Margin="0,10,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

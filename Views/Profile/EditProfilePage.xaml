@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HairiMobilesApp.Views.Profile.EditProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Personal Profile"
+    BackgroundColor="#F1F3F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <VerticalStackLayout Spacing="5" Margin="0,15,0,5">
+                <Label
+                    Text="Personal Information"
+                    FontSize="23"
+                    FontAttributes="Bold"
+                    TextColor="#222222"/>
+
+                <Label
+                    Text="Manage and update your personal details."
+                    FontSize="14"
+                    TextColor="#777777"/>
+            </VerticalStackLayout>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Full Name -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Full Name"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#333333"/>
+
+                        <Entry
+                            x:Name="FullNameEntry"
+                            Placeholder="Enter your full name"
+                            MaxLength="50"
+                            FontSize="15"
+                            TextColor="#222222"
+                            PlaceholderColor="#999999"/>
+                    </VerticalStackLayout>
+
+                    <!-- Mobile Number -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Mobile Number"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#333333"/>
+
+                        <Entry
+                            x:Name="MobileNumberEntry"
+                            Placeholder="Verified mobile number"
+                            Keyboard="Telephone"
+                            MaxLength="10"
+                            IsReadOnly="True"
+                            FontSize="15"
+                            TextColor="#777777"
+                            BackgroundColor="#F1F3F6"/>
+
+                        <Label
+                            Text="Verified mobile number cannot be edited here."
+                            FontSize="11"
+                            TextColor="#888888"/>
+                    </VerticalStackLayout>
+
+                    <!-- Email Address -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Email Address"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#333333"/>
+
+                        <Entry
+                            x:Name="EmailEntry"
+                            Placeholder="Enter your email address"
+                            Keyboard="Email"
+                            MaxLength="100"
+                            FontSize="15"
+                            TextColor="#222222"
+                            PlaceholderColor="#999999"/>
+                    </VerticalStackLayout>
+
+                    <!-- Date of Birth -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Date of Birth"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#333333"/>
+
+                        <DatePicker
+    x:Name="DateOfBirthPicker"
+    Format="dd MMM yyyy"
+    TextColor="#222222"/>
+                    </VerticalStackLayout>
+
+                    <!-- Gender -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            Text="Gender"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#333333"/>
+
+                        <Picker
+                            x:Name="GenderPicker"
+                            Title="Select Gender"
+                            FontSize="15"
+                            TextColor="#222222">
+
+                            <Picker.Items>
+                                <x:String>Male</x:String>
+                                <x:String>Female</x:String>
+                                <x:String>Other</x:String>
+                                <x:String>Prefer not to say</x:String>
+                            </Picker.Items>
+
+                        </Picker>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Save Changes"
+                BackgroundColor="#2874F0"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="50"
+                Clicked="OnSaveClicked"/>
+
+            <Button
+                Text="Cancel"
+                BackgroundColor="White"
+                TextColor="#2874F0"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="48"
+                Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
