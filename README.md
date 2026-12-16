@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="Resources/AppIcon/hairimobiles.png" alt="Hairi Mobiles Logo" width="150"/>
+<img src="HairiMobilesApp/Resources/AppIcon/hairimobiles.png" alt="Hairi Mobiles Logo" width="150"/>
 </p>
 
 <p align="center">
