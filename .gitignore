@@ -11,3 +11,4 @@
 *.keystore
 *.jks
 secrets.json
+**/BuildOutput/

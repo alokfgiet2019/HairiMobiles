@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HairiMobilesApp/HairiMobilesApp.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="HairiMobilesBuild/HairiMobilesBuild.csproj" />
+</Solution>
