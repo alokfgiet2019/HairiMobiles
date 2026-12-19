@@ -20,40 +20,47 @@ namespace HairiMobilesBuild.Tasks
                 return;
             }
 
-            string androidOutputDirectory = Path.Combine(
+            string appBinDirectory = Path.Combine(
                 appProjectDirectory,
-                "bin",
-                "Debug",
-                "net10.0-android");
+                "bin");
 
-            if (!Directory.Exists(androidOutputDirectory))
+            if (!Directory.Exists(appBinDirectory))
             {
-                ShowError(
-                    $"Android build output directory was not found: {androidOutputDirectory}");
-
+                ShowError("Application build output folder was not found.");
                 return;
             }
 
-            Console.WriteLine($"Searching : {androidOutputDirectory}");
+            Console.WriteLine($"Searching : {appBinDirectory}");
             Console.WriteLine();
 
-            // Search recursively for signed APK files.
-            string[] signedApkFiles = Directory.GetFiles(
-                androidOutputDirectory,
+            // First, search for signed APK files.
+            string[] apkFiles = Directory.GetFiles(
+                appBinDirectory,
                 "*-Signed.apk",
                 SearchOption.AllDirectories);
 
-            if (signedApkFiles.Length == 0)
+            bool signedApkFound = apkFiles.Length > 0;
+
+            // If no signed APK is found, search for normal APK files.
+            if (!signedApkFound)
+            {
+                apkFiles = Directory.GetFiles(
+                    appBinDirectory,
+                    "*.apk",
+                    SearchOption.AllDirectories);
+            }
+
+            if (apkFiles.Length == 0)
             {
                 ShowError(
-                    "Signed APK was not found. Run Build Android Application first.");
+                    "No APK file was found. Run Build Android Application first.");
 
                 return;
             }
 
-            // Select the most recently modified signed APK.
-            string sourceApk = signedApkFiles
-                .OrderByDescending(file => File.GetLastWriteTime(file))
+            // Select the latest APK.
+            string sourceApk = apkFiles
+                .OrderByDescending(File.GetLastWriteTime)
                 .First();
 
             string buildProjectDirectory;
@@ -81,7 +88,6 @@ namespace HairiMobilesBuild.Tasks
             {
                 Directory.CreateDirectory(stagingDirectory);
 
-                // Avoid copying a file onto itself.
                 if (Path.GetFullPath(sourceApk).Equals(
                     Path.GetFullPath(destinationPath),
                     StringComparison.OrdinalIgnoreCase))
@@ -97,8 +103,20 @@ namespace HairiMobilesBuild.Tasks
                 FileInfo stagedFile = new FileInfo(destinationPath);
 
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("Signed APK staged successfully!");
+                Console.WriteLine("APK staged successfully!");
                 Console.ResetColor();
+
+                if (signedApkFound)
+                {
+                    Console.WriteLine("APK Type    : Signed APK");
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine(
+                        "APK Type    : Normal APK (Signed filename not found)");
+                    Console.ResetColor();
+                }
 
                 Console.WriteLine($"Source      : {sourceApk}");
                 Console.WriteLine($"Destination : {destinationPath}");

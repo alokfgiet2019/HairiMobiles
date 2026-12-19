@@ -1,6 +1,7 @@
 ﻿
 using System;
 using System.IO;
+using System.Threading;
 
 namespace HairiMobilesBuild.Tasks
 {
@@ -15,10 +16,9 @@ namespace HairiMobilesBuild.Tasks
 
             if (appProjectDirectory == null)
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Error: HairiMobilesApp project was not found.");
-                Console.ResetColor();
-                return;
+                ShowError("HairiMobilesApp project was not found.");
+                throw new DirectoryNotFoundException(
+                    "HairiMobilesApp project was not found.");
             }
 
             string[] foldersToClean =
@@ -27,33 +27,78 @@ namespace HairiMobilesBuild.Tasks
                 Path.Combine(appProjectDirectory, "obj")
             };
 
+            bool allCleaned = true;
+
             foreach (string folder in foldersToClean)
+            {
+                if (!CleanFolderWithRetry(folder))
+                {
+                    allCleaned = false;
+                }
+            }
+
+            Console.WriteLine();
+
+            if (allCleaned)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Build cleanup completed successfully.");
+                Console.ResetColor();
+            }
+            else
+            {
+                ShowError("Build cleanup failed. Some files are still locked.");
+
+                throw new IOException(
+                    "Application bin/obj folders were not cleaned.");
+            }
+        }
+
+        private bool CleanFolderWithRetry(string folder)
+        {
+            if (!Directory.Exists(folder))
+            {
+                Console.WriteLine($"Not found: {folder}");
+                return true;
+            }
+
+            const int maxAttempts = 3;
+
+            for (int attempt = 1; attempt <= maxAttempts; attempt++)
             {
                 try
                 {
-                    if (Directory.Exists(folder))
+                    Console.WriteLine(
+                        $"Cleaning: {folder} (Attempt {attempt}/{maxAttempts})");
+
+                    Directory.Delete(folder, true);
+
+                    if (!Directory.Exists(folder))
                     {
-                        Directory.Delete(folder, true);
+                        Console.ForegroundColor = ConsoleColor.Green;
                         Console.WriteLine($"Deleted: {folder}");
-                    }
-                    else
-                    {
-                        Console.WriteLine($"Not found: {folder}");
+                        Console.ResetColor();
+                        return true;
                     }
                 }
                 catch (Exception ex)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.ForegroundColor = ConsoleColor.Yellow;
                     Console.WriteLine($"Could not clean: {folder}");
                     Console.WriteLine(ex.Message);
                     Console.ResetColor();
                 }
+
+                if (attempt < maxAttempts)
+                {
+                    Console.WriteLine(
+                        "Waiting 2 seconds before retry...");
+
+                    Thread.Sleep(2000);
+                }
             }
 
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine();
-            Console.WriteLine("Build cleanup process completed.");
-            Console.ResetColor();
+            return !Directory.Exists(folder);
         }
 
         private string? FindAppProjectDirectory()
@@ -77,6 +122,13 @@ namespace HairiMobilesBuild.Tasks
             }
 
             return null;
+        }
+
+        private void ShowError(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine($"[ERROR] {message}");
+            Console.ResetColor();
         }
     }
 }
